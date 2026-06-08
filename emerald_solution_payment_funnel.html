@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emerald Solution - The Ultimate Payment Integration Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color: #f4f2eb; --text-color: #111111; --text-muted: #4a4a4a; --card-bg: #ffffff; --border-color: #dcd7ca; --code-bg: #1e1e1e; --code-text: #d4d4d4; --font-heading: 'Merriweather', Georgia, serif; --font-body: 'Inter', sans-serif; --font-code: 'Fira Code', monospace; --sidebar-width: 360px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { background-color: var(--card-bg); color: var(--text-color); font-family: var(--font-body); line-height: 1.8; display: flex; }
+        .sidebar { width: var(--sidebar-width); height: 100vh; position: fixed; top: 0; left: 0; background-color: var(--bg-color); border-right: 1px solid var(--border-color); overflow-y: auto; padding: 40px 30px; z-index: 100; box-shadow: 2px 0 10px rgba(0,0,0,0.02); }
+        .main-content { margin-left: var(--sidebar-width); flex: 1; padding: 80px 100px; max-width: 1300px; }
+        .sidebar-brand h1 { font-family: var(--font-heading); font-size: 1.8rem; line-height: 1.2; margin-bottom: 5px; color: #000; }
+        .sidebar-brand p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+        .nav-category { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin: 30px 0 15px 0; font-weight: 800; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        .nav-links { list-style: none; }
+        .nav-links li { margin-bottom: 12px; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; transition: all 0.2s ease; display: block; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-color); font-weight: 700; padding-left: 5px; }
+        h1.doc-title { font-family: var(--font-heading); font-size: 3.8rem; line-height: 1.1; margin-bottom: 25px; font-weight: 900; letter-spacing: -0.02em; }
+        p.doc-subtitle { font-size: 1.3rem; color: var(--text-muted); margin-bottom: 80px; font-weight: 400; max-width: 850px; line-height: 1.6; }
+        section { margin-bottom: 120px; padding-top: 40px; }
+        h2 { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; margin-bottom: 30px; color: var(--text-color); padding-bottom: 15px; border-bottom: 3px solid var(--text-color); }
+        h3 { font-size: 1.6rem; font-weight: 700; margin-top: 50px; margin-bottom: 20px; font-family: var(--font-body); }
+        p { margin-bottom: 25px; font-size: 1.1rem; color: #222; }
+        ul, ol { margin-bottom: 30px; padding-left: 25px; }
+        li { margin-bottom: 12px; font-size: 1.1rem; color: #222; }
+        .deep-dive { background-color: var(--bg-color); border-left: 5px solid #d9534f; padding: 40px; margin: 50px 0; border-radius: 0 12px 12px 0; }
+        .deep-dive h4 { font-family: var(--font-heading); font-size: 1.5rem; margin-top: 0; margin-bottom: 20px; color: #d9534f; }
+        .code-block { background-color: var(--code-bg); border-radius: 12px; margin: 30px 0; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .code-header { background-color: #2d2d2d; padding: 12px 20px; color: #9cdcfe; font-family: var(--font-code); font-size: 0.85rem; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid #444; }
+        .code-block pre { padding: 25px; margin: 0; overflow-x: auto; color: var(--code-text); font-family: var(--font-code); font-size: 0.95rem; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>Emerald Solution</h1>
+            <p>Master Payment Specs</p>
+        </div>
+        <nav>
+            <div class="nav-category" style="color: var(--text-color);">📚 Documentation Hub</div>
+            <ul class="nav-links">
+                <li><a href="emerald_solution_plan.html">→ 1. Technical Masterplan</a></li>
+                <li><a href="emerald_solution_strategy.html">→ 2. Business & Growth Manual</a></li>
+                <li><a href="emerald_solution_payment_funnel.html" style="color: var(--text-color); font-weight: 700;">→ 3. Payment Integration</a></li>
+            </ul>
+            <div class="nav-category">1. Integration Logic</div>
+            <ul class="nav-links">
+                <li><a href="#logic">1.1 Checkout Flow</a></li>
+                <li><a href="#webhooks">1.2 Webhook PHP Code</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="doc-title">Payment Funnel & Webhook Manual</h1>
+        <p class="doc-subtitle">Exact technical instructions on how to integrate Razorpay seamlessly using PHP to ensure 100% automated account activation and receipt generation.</p>
+
+        <section id="logic">
+            <h2>1.1 The Checkout Flow Architecture</h2>
+            <p>To eliminate manual work, the system must handle the payment, verify it server-side, and immediately provision the user's account without them waiting.</p>
+            
+            <div class="deep-dive">
+                <h4>Step-by-step System Flow:</h4>
+                <ol>
+                    <li>User clicks "Buy Now for ₹99".</li>
+                    <li>Frontend sends an AJAX request to <code>create_order.php</code>.</li>
+                    <li>PHP Server asks Razorpay API to create an Order ID.</li>
+                    <li>Razorpay returns <code>order_id</code> (e.g., `order_IluGWcBm9U8zau`).</li>
+                    <li>Frontend opens the Razorpay popup using that <code>order_id</code>.</li>
+                    <li>User pays via UPI/Card. Razorpay sends a background webhook to <code>webhook.php</code>.</li>
+                    <li>Server verifies the signature and UPDATES the user database to <code>status='PAID'</code>.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="webhooks">
+            <h2>1.2 Razorpay Webhook Verification (PHP)</h2>
+            <p>Never trust frontend success messages. Hackers can easily manipulate Javascript to say a payment was successful. You must verify the payment strictly on the backend using the Razorpay Webhook Secret.</p>
+
+            <div class="code-block">
+                <div class="code-header">PHP: webhook.php (Crucial Security)</div>
+                <pre>&lt;?php
+require 'config/db.php';
+
+// 1. Get the raw payload and signature header
+$payload = file_get_contents('php://input');
+$signature = $_SERVER['HTTP_X_RAZORPAY_SIGNATURE'];
+$secret = 'YOUR_RAZORPAY_WEBHOOK_SECRET'; // Set in Razorpay Dashboard
+
+// 2. Generate expected signature
+$expected_signature = hash_hmac('sha256', $payload, $secret);
+
+// 3. Verify
+if (hash_equals($expected_signature, $signature)) {
+    $data = json_decode($payload, true);
+    
+    if ($data['event'] == 'payment.captured') {
+        $order_id = $data['payload']['payment']['entity']['order_id'];
+        $payment_id = $data['payload']['payment']['entity']['id'];
+        $amount = $data['payload']['payment']['entity']['amount'] / 100; // Razorpay uses paise
+
+        // 4. Update Database
+        $stmt = $pdo->prepare("UPDATE payments SET status = 'SUCCESS', razorpay_payment_id = ?, paid_at = NOW() WHERE razorpay_order_id = ?");
+        $stmt->execute([$payment_id, $order_id]);
+
+        // 5. Activate User Assessment Access
+        $stmt2 = $pdo->prepare("UPDATE assessments SET status = 'IN_PROGRESS' WHERE user_id = (SELECT user_id FROM payments WHERE razorpay_order_id = ?)");
+        $stmt2->execute([$order_id]);
+
+        // Razorpay automatically sends the email receipt if configured in their dashboard.
+        http_response_code(200);
+        echo "Payment Verified and Account Activated.";
+    }
+} else {
+    // Signature mismatch! Possible hack attempt.
+    http_response_code(400);
+    echo "Invalid Signature.";
+}
+?&gt;</pre>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

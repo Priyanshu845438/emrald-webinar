@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emerald Solution - The Ultimate Technical Blueprint (PHP/HTML)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color: #f4f2eb; --text-color: #111111; --text-muted: #4a4a4a; --card-bg: #ffffff; --border-color: #dcd7ca; --code-bg: #1e1e1e; --code-text: #d4d4d4; --font-heading: 'Merriweather', Georgia, serif; --font-body: 'Inter', sans-serif; --font-code: 'Fira Code', monospace; --sidebar-width: 360px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { background-color: var(--card-bg); color: var(--text-color); font-family: var(--font-body); line-height: 1.8; display: flex; }
+        .sidebar { width: var(--sidebar-width); height: 100vh; position: fixed; top: 0; left: 0; background-color: var(--bg-color); border-right: 1px solid var(--border-color); overflow-y: auto; padding: 40px 30px; z-index: 100; box-shadow: 2px 0 10px rgba(0,0,0,0.02); }
+        .main-content { margin-left: var(--sidebar-width); flex: 1; padding: 80px 100px; max-width: 1300px; }
+        .sidebar-brand h1 { font-family: var(--font-heading); font-size: 1.8rem; line-height: 1.2; margin-bottom: 5px; color: #000; }
+        .sidebar-brand p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+        .nav-category { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888; margin: 30px 0 15px 0; font-weight: 800; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        .nav-links { list-style: none; }
+        .nav-links li { margin-bottom: 12px; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; transition: all 0.2s ease; display: block; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-color); font-weight: 700; padding-left: 5px; }
+        h1.doc-title { font-family: var(--font-heading); font-size: 3.8rem; line-height: 1.1; margin-bottom: 25px; font-weight: 900; letter-spacing: -0.02em; }
+        p.doc-subtitle { font-size: 1.3rem; color: var(--text-muted); margin-bottom: 80px; font-weight: 400; max-width: 850px; line-height: 1.6; }
+        section { margin-bottom: 120px; padding-top: 40px; }
+        h2 { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; margin-bottom: 30px; color: var(--text-color); padding-bottom: 15px; border-bottom: 3px solid var(--text-color); }
+        h3 { font-size: 1.6rem; font-weight: 700; margin-top: 50px; margin-bottom: 20px; font-family: var(--font-body); }
+        h4 { font-size: 1.2rem; font-weight: 600; margin-top: 30px; margin-bottom: 15px; }
+        p { margin-bottom: 25px; font-size: 1.1rem; color: #222; }
+        ul, ol { margin-bottom: 30px; padding-left: 25px; }
+        li { margin-bottom: 12px; font-size: 1.1rem; color: #222; }
+        .deep-dive { background-color: var(--bg-color); border-left: 5px solid var(--text-color); padding: 40px; margin: 50px 0; border-radius: 0 12px 12px 0; }
+        .deep-dive h4 { font-family: var(--font-heading); font-size: 1.5rem; margin-top: 0; margin-bottom: 20px; }
+        .code-block { background-color: var(--code-bg); border-radius: 12px; margin: 30px 0; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .code-header { background-color: #2d2d2d; padding: 12px 20px; color: #9cdcfe; font-family: var(--font-code); font-size: 0.85rem; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid #444; }
+        .code-block pre { padding: 25px; margin: 0; overflow-x: auto; color: var(--code-text); font-family: var(--font-code); font-size: 0.95rem; line-height: 1.6; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 40px 0; }
+        .card { border: 1px solid var(--border-color); padding: 35px; border-radius: 12px; background: var(--card-bg); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; margin: 40px 0; border: 2px solid var(--border-color); }
+        th, td { padding: 18px 25px; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 1.05rem; }
+        th { background-color: var(--bg-color); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.05em; border-bottom: 2px solid var(--border-color); }
+        .highlight { background-color: #fff3cd; padding: 2px 6px; border-radius: 4px; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>Emerald Solution</h1>
+            <p>Master Tech Specs</p>
+        </div>
+        <nav>
+            <div class="nav-category" style="color: var(--text-color);">📚 Documentation Hub</div>
+            <ul class="nav-links">
+                <li><a href="emerald_solution_plan.html" style="color: var(--text-color); font-weight: 700;">→ 1. Technical Masterplan</a></li>
+                <li><a href="emerald_solution_strategy.html">→ 2. Business & Growth Manual</a></li>
+                <li><a href="emerald_solution_payment_funnel.html">→ 3. Payment Integration</a></li>
+            </ul>
+            <div class="nav-category">1. Architecture</div>
+            <ul class="nav-links">
+                <li><a href="#structure">1.1 Directory Structure</a></li>
+                <li><a href="#database">1.2 Exact MySQL Schema</a></li>
+            </ul>
+            <div class="nav-category">2. Core Logic (PHP)</div>
+            <ul class="nav-links">
+                <li><a href="#algorithm">2.1 Scoring Algorithm Engine</a></li>
+                <li><a href="#reports">2.2 Dynamic PDF Generation</a></li>
+                <li><a href="#auth">2.3 Auth & State Management</a></li>
+            </ul>
+            <div class="nav-category">3. Infrastructure</div>
+            <ul class="nav-links">
+                <li><a href="#hosting">3.1 cPanel Deployment</a></li>
+                <li><a href="#security">3.2 Data Security</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="doc-title">The Ultimate Technical Blueprint</h1>
+        <p class="doc-subtitle">A granular, code-level execution manual. This document contains the exact database schemas, file structures, and algorithmic PHP logic required to build the Emerald Solution platform perfectly and powerfully without bloated frameworks.</p>
+
+        <section id="structure">
+            <h2>1.1 Project Directory Structure</h2>
+            <p>For a robust Core PHP application, Model-View-Controller (MVC) logic must be simulated manually to keep the code clean and maintainable.</p>
+            
+            <div class="code-block">
+                <div class="code-header">File System Architecture</div>
+                <pre>/emerald_solution/
+├── /assets/                # Static files (CSS, JS, Images)
+│   ├── /css/style.css      # Master stylesheet (Tailwind via CDN or custom)
+│   ├── /js/app.js          # Handles frontend test timer and UI state
+│   └── /img/logo.png
+├── /config/
+│   ├── db.php              # PDO Database Connection
+│   └── config.php          # Global variables (Razorpay Keys, URLs)
+├── /includes/
+│   ├── header.php          # Common HTML head and navbar
+│   ├── footer.php          # Common footer
+│   └── auth.php            # Session validation logic
+├── /controllers/
+│   ├── auth_controller.php # Login/Register logic
+│   ├── exam_controller.php # Handles saving answers every 5 seconds
+│   └── scoring_engine.php  # The complex Psychometric math algorithms
+├── /views/                 # The HTML pages
+│   ├── login.php
+│   ├── dashboard.php       # Student portal
+│   ├── assessment.php      # The main exam UI (loads via AJAX)
+│   └── report_view.php     # HTML representation of the final PDF
+├── /vendor/                # Composer libraries (DomPDF, Razorpay SDK)
+├── webhook.php             # Receives Razorpay background pings
+└── index.php               # Landing page & router</pre>
+            </div>
+        </section>
+
+        <section id="database">
+            <h2>1.2 Exact MySQL Master Schema</h2>
+            <p>A poorly designed database will collapse under scale. This schema uses robust foreign key relationships to track leads, payments, questions, and psychometric scores.</p>
+
+            <div class="code-block">
+                <div class="code-header">SQL: Core Tables (Copy & Paste)</div>
+                <pre>-- 1. USERS TABLE
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(150) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    phone VARCHAR(20) UNIQUE NOT NULL,
+    class_grade ENUM('CLASS_2_7', 'CLASS_8_10', 'CLASS_11_12', 'GRADUATE') NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2. PAYMENTS TABLE
+CREATE TABLE payments (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    razorpay_order_id VARCHAR(100) UNIQUE NOT NULL,
+    razorpay_payment_id VARCHAR(100),
+    amount DECIMAL(10,2) NOT NULL,
+    status ENUM('PENDING', 'SUCCESS', 'FAILED') DEFAULT 'PENDING',
+    package_type VARCHAR(50) NOT NULL,
+    paid_at TIMESTAMP NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+) ENGINE=InnoDB;
+
+-- 3. QUESTIONS BANK
+CREATE TABLE questions (
+    question_id INT AUTO_INCREMENT PRIMARY KEY,
+    package_type VARCHAR(50) NOT NULL, -- e.g., 'CLASS_8_10'
+    section ENUM('NUMERICAL', 'VERBAL', 'LOGICAL', 'PERSONALITY', 'INTEREST') NOT NULL,
+    question_text TEXT NOT NULL,
+    trait_mapping VARCHAR(50) NOT NULL -- e.g., 'RIASEC_SOCIAL'
+) ENGINE=InnoDB;
+
+-- 4. ASSESSMENT STATE & SCORES
+CREATE TABLE assessments (
+    assessment_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    status ENUM('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED') DEFAULT 'NOT_STARTED',
+    current_question_index INT DEFAULT 0,
+    -- Final Computed Scores
+    score_numerical INT DEFAULT 0,
+    score_verbal INT DEFAULT 0,
+    personality_type VARCHAR(10), -- e.g., 'INTJ'
+    top_3_careers JSON, -- Stores ["Data Scientist", "UI Designer"]
+    pdf_report_path VARCHAR(255),
+    completed_at TIMESTAMP NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+) ENGINE=InnoDB;</pre>
+            </div>
+        </section>
+
+        <section id="algorithm">
+            <h2>2.1 The Scoring Algorithm Engine (PHP)</h2>
+            <p>This is the core intellectual property of Emerald Solutions. How do we take 100 multiple-choice answers and mathematically calculate a student's brain profile? We use a mapping array and array aggregation.</p>
+
+            <div class="deep-dive">
+                <h4>The Algorithm Architecture</h4>
+                <p>1. Every question is tagged with a `trait_mapping` in the DB (e.g., `RIASEC_R` for Realistic).<br>
+                2. When the user finishes, the `scoring_engine.php` fetches all answers.<br>
+                3. It loops through them, multiplying the user's choice weight (1 to 5) by the trait.<br>
+                4. It sorts the array `arsort()` to find the highest 3 traits.<br>
+                5. It queries a matching table to map those 3 traits to 3 real-world careers.</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">PHP: controllers/scoring_engine.php</div>
+                <pre>&lt;?php
+function calculate_riasec_score($user_id, $pdo) {
+    // 1. Fetch all responses for this user joined with the question mapping
+    $stmt = $pdo->prepare("
+        SELECT r.answer_weight, q.trait_mapping 
+        FROM responses r 
+        JOIN questions q ON r.question_id = q.question_id 
+        WHERE r.user_id = ? AND q.section = 'INTEREST'
+    ");
+    $stmt->execute([$user_id]);
+    $responses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // 2. Initialize Trait Buckets
+    $scores = [
+        'Realistic' => 0, 'Investigative' => 0, 'Artistic' => 0, 
+        'Social' => 0, 'Enterprising' => 0, 'Conventional' => 0
+    ];
+
+    // 3. Aggregate Scores
+    foreach($responses as $res) {
+        $trait = str_replace('RIASEC_', '', $res['trait_mapping']);
+        // If they chose "Highly Agree" (weight = 5), add 5 points to that trait
+        $scores[$trait] += $res['answer_weight']; 
+    }
+
+    // 4. Sort to find Top 3 Traits (e.g., Investigative, Social, Artistic -> ISA)
+    arsort($scores);
+    $top_3_traits = array_slice(array_keys($scores), 0, 3);
+    $holland_code = implode("", array_map(function($t) { return substr($t, 0, 1); }, $top_3_traits));
+
+    // 5. Career Mapping Logic
+    $career_matches = map_code_to_careers($holland_code, $pdo);
+
+    // 6. Save to Assessment Table
+    $update = $pdo->prepare("UPDATE assessments SET top_3_careers = ? WHERE user_id = ?");
+    $update->execute([json_encode($career_matches), $user_id]);
+
+    return $career_matches;
+}</pre>
+            </div>
+        </section>
+
+        <section id="reports">
+            <h2>2.2 Dynamic PDF Generation</h2>
+            <p>Using <code>dompdf/dompdf</code> via Composer, we can generate a visually stunning 20-page report using standard HTML/CSS. No complex PDF libraries required.</p>
+
+            <div class="code-block">
+                <div class="code-header">PHP: controllers/generate_pdf.php</div>
+                <pre>&lt;?php
+require '../vendor/autoload.php';
+use Dompdf\Dompdf;
+use Dompdf\Options;
+
+function generate_student_report($user_id, $pdo) {
+    // Fetch data
+    $user_data = get_user_and_scores($user_id, $pdo);
+    
+    // Start Output Buffering to capture the HTML template
+    ob_start();
+    include '../views/report_template.php'; // This file contains normal HTML/CSS
+    $html = ob_get_clean();
+
+    // Configure DomPDF
+    $options = new Options();
+    $options->set('isRemoteEnabled', true); // Allows loading external CSS/Images
+    $options->set('defaultFont', 'Helvetica');
+    
+    $dompdf = new Dompdf($options);
+    $dompdf->loadHtml($html);
+    $dompdf->setPaper('A4', 'portrait');
+    $dompdf->render();
+
+    // Save to disk
+    $file_name = "Emerald_Report_" . $user_id . "_" . time() . ".pdf";
+    $file_path = "../assets/reports/" . $file_name;
+    file_put_contents($file_path, $dompdf->output());
+
+    // Update DB with file path
+    $stmt = $pdo->prepare("UPDATE assessments SET pdf_report_path = ? WHERE user_id = ?");
+    $stmt->execute([$file_name, $user_id]);
+
+    return $file_path;
+}</pre>
+            </div>
+        </section>
+
+        <section id="hosting">
+            <h2>3.1 cPanel Deployment & Security Architecture</h2>
+            <p>You do not need an expensive DevOps engineer. This architecture is designed to be hosted on Hostinger, HostGator, or any cPanel hosting for maximum reliability and minimum cost.</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Step 1: The Public Folder Structure</h4>
+                    <p>Security is paramount. Your `config.php` (which holds database passwords) must <span class="highlight">never</span> be inside the `public_html` folder. Place the `/config/` and `/controllers/` directories one level above `public_html`, and only place `index.php` and `/assets/` inside the public folder.</p>
+                </div>
+                <div class="card">
+                    <h4>Step 2: Database Protection (PDO)</h4>
+                    <p>Never use `mysqli_query` directly with POST variables. Always use **PHP PDO Prepared Statements** (as shown in the code blocks above). This makes SQL Injection completely impossible.</p>
+                </div>
+                <div class="card">
+                    <h4>Step 3: Cron Jobs</h4>
+                    <p>Set up a simple cPanel Cron Job that runs `php /scripts/email_reminders.php` every hour. This script checks the DB for anyone who registered but didn't pay, and uses PHP's `mail()` or SendGrid API to automatically send them a reminder.</p>
+                </div>
+                <div class="card">
+                    <h4>Step 4: AJAX Assessment Saving</h4>
+                    <p>When the student is taking the test, use jQuery AJAX to send their answer to the server the moment they click it. This means if their WiFi crashes, they don't lose their progress. They just log back in and resume.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
