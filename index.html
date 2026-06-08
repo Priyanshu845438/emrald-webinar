@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emerald Solution - Master Documents</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color: #f4f2eb; --text-color: #111111; --text-muted: #4a4a4a; --card-bg: #ffffff; --border-color: #dcd7ca; --font-heading: 'Merriweather', Georgia, serif; --font-body: 'Inter', sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-color); color: var(--text-color); font-family: var(--font-body); line-height: 1.8; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+        .container { background-color: var(--card-bg); max-width: 800px; width: 100%; padding: 60px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border-color); }
+        h1 { font-family: var(--font-heading); font-size: 3rem; margin-bottom: 10px; color: #000; letter-spacing: -0.02em; }
+        p.subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px; }
+        .links-grid { display: grid; gap: 20px; }
+        .doc-link { display: block; text-decoration: none; padding: 25px; border: 2px solid var(--border-color); border-radius: 8px; transition: all 0.2s ease; background: var(--bg-color); }
+        .doc-link:hover { border-color: var(--text-color); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .doc-link h2 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-color); margin-bottom: 8px; }
+        .doc-link p { color: var(--text-muted); font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Emerald Solution</h1>
+        <p class="subtitle">Welcome to the central hub for the Emerald Solution business and technical masterplans.</p>
+        
+        <div class="links-grid">
+            <a href="emerald_solution_plan.html" class="doc-link">
+                <h2>1. Technical Blueprint</h2>
+                <p>The PHP/HTML architecture, MySQL database schemas, and psychometric algorithm code.</p>
+            </a>
+            
+            <a href="emerald_solution_strategy.html" class="doc-link">
+                <h2>2. Bootstrapped Growth Manual</h2>
+                <p>The exact webinar scripts, organic lead generation methods, and upselling protocols.</p>
+            </a>
+            
+            <a href="emerald_solution_payment_funnel.html" class="doc-link">
+                <h2>3. Payment Integration Funnel</h2>
+                <p>How to collect zero-cost payments and automate receipts using Razorpay webhooks.</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
